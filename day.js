@@ -1,0 +1,35 @@
+(() => {
+  const form = document.querySelector("#solution-form");
+  const input = document.querySelector("#puzzle-input");
+  const part1 = document.querySelector("#part-1");
+  const part2 = document.querySelector("#part-2");
+  const status = document.querySelector("#status");
+  const button = form.querySelector("button");
+  const wasmURL = new URL(form.dataset.wasm, document.baseURI);
+  const assetsURL = new URL("../assets", document.baseURI);
+  let solvers;
+  const displayValue = (value) =>
+    value instanceof MutableString ? value.reflector.string_value(value) : value;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = "Calculating…";
+    part1.textContent = "";
+    part2.textContent = "";
+
+    try {
+      solvers ??= Scheme.load_main(wasmURL.href, {
+        reflect_wasm_dir: assetsURL.href
+      });
+      const [solvePart1, solvePart2] = await solvers;
+      part1.textContent = displayValue(solvePart1.call(input.value)[0]);
+      part2.textContent = displayValue(solvePart2.call(input.value)[0]);
+      status.textContent = "";
+    } catch (error) {
+      status.textContent = `Could not calculate: ${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
