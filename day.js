@@ -6,10 +6,16 @@
   const status = document.querySelector("#status");
   const button = form.querySelector("button");
   const wasmURL = new URL(form.dataset.wasm, document.baseURI);
-  const assetsURL = new URL("../assets", document.baseURI);
   let solvers;
   const displayValue = (value) =>
     value instanceof MutableString ? value.reflector.string_value(value) : value;
+
+  input.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && event.key === "Enter") {
+      event.preventDefault();
+      if (!button.disabled) form.requestSubmit();
+    }
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -20,7 +26,7 @@
 
     try {
       solvers ??= Scheme.load_main(wasmURL.href, {
-        reflect_wasm_dir: assetsURL.href
+        reflect_wasm_dir: ".."
       });
       const [solvePart1, solvePart2] = await solvers;
       part1.textContent = displayValue(solvePart1.call(input.value)[0]);

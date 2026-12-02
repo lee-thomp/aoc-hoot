@@ -1,24 +1,29 @@
 DAYS = $(shell seq -w 1 12)
-WASM = $(addprefix assets/,$(addsuffix .wasm,$(DAYS)))
-PAGES = $(addprefix 2026/,$(addsuffix .html,$(DAYS)))
+WASM = $(addprefix assets/2026/,$(addsuffix .wasm,$(DAYS)))
+PAGES = $(addprefix assets/2026/,$(addsuffix .html,$(DAYS)))
 
 .PHONY: all serve clean
 
-all: $(WASM) 2026/index.html $(PAGES)
+all: $(WASM) assets/index.html assets/day.js assets/style.css assets/2026/index.html $(PAGES)
 
-2026/index.html: 2026/index.xsl 2026/days.xml
+assets/index.html assets/day.js assets/style.css: assets/%: %
+	@mkdir -p assets
+	cp $< $@
+
+assets/2026/index.html: 2026/index.xsl 2026/days.xml
+	@mkdir -p assets/2026
 	xsltproc --nonet -o $@ $< 2026/days.xml
 
-2026/%.html: 2026/day.xsl 2026/days.xml
+assets/2026/%.html: 2026/day.xsl 2026/days.xml
+	@mkdir -p assets/2026
 	xsltproc --nonet --stringparam day $* -o $@ $< 2026/days.xml
 
-assets/%.wasm: src/2026/%.scm
-	@mkdir -p assets
+assets/2026/%.wasm: src/2026/%.scm
+	@mkdir -p assets/2026
 	guild compile-wasm --bundle=assets -o $@ $<
 
 serve: all
-	hoot server
+	cd assets && hoot server
 
 clean:
 	rm -rf assets
-	rm -f 2026/index.html 2026/[0-9][0-9].html

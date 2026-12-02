@@ -17,7 +17,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <link rel="stylesheet" href="../style.css"/>
         <title>Advent of Code <xsl:value-of select="../@number"/>, Day <xsl:value-of select="number(@number)"/></title>
-        <script defer="defer" src="../assets/reflect.js"></script>
+        <script defer="defer" src="../reflect.js"></script>
         <script defer="defer" src="../day.js"></script>
       </head>
       <body>
@@ -25,7 +25,7 @@
           <a href="../">Advent of Code</a> / <a href="./"><xsl:value-of select="../@number"/></a>
         </nav>
         <h1>Day <xsl:value-of select="number(@number)"/></h1>
-        <form id="solution-form" data-wasm="../assets/{@number}.wasm">
+        <form id="solution-form" data-wasm="{@number}.wasm">
           <label for="puzzle-input">Puzzle input</label><br/>
           <textarea id="puzzle-input" name="puzzle-input" rows="12" cols="80"></textarea><br/>
           <button type="submit">Calculate</button>
