@@ -1,7 +1,77 @@
-(use-modules)
+(use-modules (ice-9 receive)
+             (srfi srfi-1)
+             (srfi srfi-9)
+             (aoc common))
+
+(define (string-filter pred s)
+  (let* ([a (string->list s)]
+         [b (filter pred a)])
+    (list->string b)))
+
+(define-record-type <map>
+  (make-map data width)
+  map?
+  (data  map-data)
+  (width map-width))
+
+(define (input->map input)
+  (let ([width (string-index input #\newline)]
+        [data (string-filter (λ (c)
+                               (not (char=? #\newline c)))
+                             input)])
+    (make-map data width)))
+
+(define-record-type <square>
+  (make-square x y size)
+  square?
+  (x    square-x)
+  (y    square-y)
+  (size square-size))
+
+(define (enumerate-squares grid-size)
+  (let loop-b ([size 1]
+               [n (- grid-size 1)])
+       (let loop-a ([a 0]
+                    [b 0])
+         (let ([square (make-square a b size)])
+           (cond [(= a b n) (cons square
+                                  (if (zero? n) '()
+                                      (loop-b (+ size 1) (- n 1))))]
+                 [(= a n)   (cons square
+                                  (loop-a 0 (+ b 1)))]
+                 [else      (cons square
+                                  (loop-a (+ a 1) b))])))))
+
+(define (contains-square? grid-map square)
+  (let* ([grid-width (map-width grid-map)]
+         [size (square-size square)]
+         [nw (+ (square-x square)
+                (* grid-width (square-y square)))]
+         [ne (+ nw size)]
+         [sw (+ nw
+                (* size
+                   grid-width))]
+         [se (+ sw size)])
+    (apply char=? #\#
+           (map (λ (offset)
+                  (string-ref (map-data grid-map) offset))
+                (list nw ne sw se)))))
+
+(define (solve input)
+  (let* ([grid-map (input->map input)]
+         [size (map-width grid-map)]
+         [squares (enumerate-squares (- size 1))])
+    (fold (λ (square count)
+            (if (contains-square? grid-map square)
+                (+ count 1)
+                count))
+          0
+          squares)))
 
 (define (part-1 input)
-  "Not implemented")
+  (-> input
+      string-trim-both
+      solve))
 
 (define (part-2 input)
   "Not implemented")
