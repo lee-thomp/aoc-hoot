@@ -1,4 +1,4 @@
-DAYS = $(shell seq -w 1 12)
+DAYS = $(shell xsltproc --nonet 2026/day-list.xsl 2026/days.xml)
 WASM = $(addprefix assets/2026/,$(addsuffix .wasm,$(DAYS)))
 PAGES = $(addprefix assets/2026/,$(addsuffix .html,$(DAYS)))
 

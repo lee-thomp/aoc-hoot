@@ -6,6 +6,10 @@ a {
     text-decoration: none;
 }
 
+ol {
+    list-style-type: circle;
+}
+
 output {
     font-family: monospace;
     padding: 5px;
