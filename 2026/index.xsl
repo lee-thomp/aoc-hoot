@@ -7,10 +7,13 @@
     <html lang="en">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="stylesheet" href="../style.css"/>
         <title>Advent of Code <xsl:value-of select="@number"/></title>
       </head>
       <body>
-        <nav aria-label="Breadcrumb"><a href="../">Advent of Code</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Advent of Code</a>
+        </nav>
         <h1><xsl:value-of select="@number"/></h1>
         <ol>
           <xsl:for-each select="day">

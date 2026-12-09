@@ -1,0 +1,23 @@
+html {
+    font-family: sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+output {
+    font-family: monospace;
+    padding: 5px;
+    border: 2px solid darkcyan;
+}
+
+output:before {
+    content: "> ";
+    color: darkcyan;
+    font-weight: bold;
+}
+
+.breadcrumb {
+    font-family: monospace;
+}

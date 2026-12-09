@@ -15,12 +15,15 @@
     <html lang="en">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="stylesheet" href="../style.css"/>
         <title>Advent of Code <xsl:value-of select="../@number"/>, Day <xsl:value-of select="number(@number)"/></title>
         <script defer="defer" src="../assets/reflect.js"></script>
         <script defer="defer" src="../day.js"></script>
       </head>
       <body>
-        <nav aria-label="Breadcrumb"><a href="../">Advent of Code</a> / <a href="./"><xsl:value-of select="../@number"/></a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Advent of Code</a> / <a href="./"><xsl:value-of select="../@number"/></a>
+        </nav>
         <h1>Day <xsl:value-of select="number(@number)"/></h1>
         <form id="solution-form" data-wasm="../assets/{@number}.wasm">
           <label for="puzzle-input">Puzzle input</label><br/>
@@ -29,9 +32,9 @@
         </form>
         <p id="status" role="status" aria-live="polite"></p>
         <h2>Part 1</h2>
-        <output id="part-1" for="puzzle-input"></output>
+        <output id="part-1" for="puzzle-input">Not calculated yet</output>
         <h2>Part 2</h2>
-        <output id="part-2" for="puzzle-input"></output>
+        <output id="part-2" for="puzzle-input">Not calculated yet</output>
       </body>
     </html>
   </xsl:template>
