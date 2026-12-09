@@ -3,22 +3,20 @@
              (srfi srfi-9)
              (aoc common))
 
-(define (string-filter pred s)
-  (let* ([a (string->list s)]
-         [b (filter pred a)])
-    (list->string b)))
-
 (define-record-type <map>
   (make-map data width)
   map?
+  ;; Map data is stored as a vector of chars instead of a string cause Hoot's
+  ;; `string-ref' turns out to be a lot slower than `vector-ref'
   (data  map-data)
   (width map-width))
 
 (define (input->map input)
   (let ([width (string-index input #\newline)]
-        [data (string-filter (λ (c)
-                               (not (char=? #\newline c)))
-                             input)])
+        [data (list->vector
+               (filter (λ (c)
+                         (not (char=? #\newline c)))
+                       (string->list input)))])
     (make-map data width)))
 
 (define-record-type <square>
@@ -54,7 +52,7 @@
          [se (+ sw size)])
     (apply char=? #\#
            (map (λ (offset)
-                  (string-ref (map-data grid-map) offset))
+                  (vector-ref (map-data grid-map) offset))
                 (list nw ne sw se)))))
 
 (define (solve input)
