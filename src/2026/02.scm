@@ -1,5 +1,6 @@
 (use-modules (srfi srfi-1)
-             (ice-9 hash-table))
+             (ice-9 hash-table)
+             (aoc common))
 
 (define (hashq-inc! table key)
   (hashq-set! table key
@@ -43,9 +44,14 @@
                 colors))))
 
 (define (part-1 input)
-  (solve (string-trim-both input)))
+  (-> input
+      string-trim-both
+      solve))
 
 (define (part-2 input)
-  (solve (rearrange (string-trim-both input))))
+  (-> input
+      string-trim-both
+      rearrange
+      solve))
 
 (values part-1 part-2)
