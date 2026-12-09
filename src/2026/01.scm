@@ -3,7 +3,9 @@
 
 (define (solve compare input)
   (let* ([ids (map string->number
-                   (string-split input #\newline))]
+                   (string-split
+                    (string-trim-both input)
+                    #\newline))]
          [unique-ids (delete-duplicates ids)]
          [id-table (alist->hashq-table
                     (map (λ (x) (cons x 0))
