@@ -27,7 +27,11 @@
         <h1>Day <xsl:value-of select="number(@number)"/></h1>
         <form id="solution-form" data-wasm="{@number}.wasm">
           <label for="puzzle-input">Puzzle input</label><br/>
-          <textarea id="puzzle-input" name="puzzle-input" rows="12" cols="80"></textarea><br/>
+          <textarea id="puzzle-input" name="puzzle-input" rows="12" cols="80"
+                    autocapitalize="off" autocomplete="off" autocorrect="off"
+                    spellcheck="false" required="">
+          </textarea>
+          <br/>
           <button type="submit">Calculate</button>
         </form>
         <p id="status" role="status" aria-live="polite"></p>
