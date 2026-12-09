@@ -18,9 +18,9 @@ assets/2026/%.html: 2026/day.xsl 2026/days.xml
 	@mkdir -p assets/2026
 	xsltproc --nonet --stringparam day $* -o $@ $< 2026/days.xml
 
-assets/2026/%.wasm: src/2026/%.scm src/aoc/common.scm
+assets/2026/%.wasm: 2026/%.scm aoc/common.scm
 	@mkdir -p assets/2026
-	guild compile-wasm -L src --bundle=assets -o $@ $<
+	guild compile-wasm -L . --bundle=assets -o $@ $<
 
 serve: all
 	cd assets && hoot server
