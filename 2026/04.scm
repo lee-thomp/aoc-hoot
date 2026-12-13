@@ -50,6 +50,8 @@
       solve))
 
 (define (part-2 input)
-  "Not implemented")
+  (let* ([lines (string-split input #\newline)]
+         [barcode (apply string-append lines)])
+    (find-barcode-repeat barcode)))
 
 (values part-1 part-2)
