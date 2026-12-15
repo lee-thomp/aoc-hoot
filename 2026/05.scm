@@ -1,7 +1,7 @@
 (use-modules (ice-9 match)
              (ice-9 receive)
              (srfi srfi-1)
-             (rnrs base)
+             (srfi srfi-43)
              (aoc common))
 
 (define (ascii-int->integer c)
@@ -40,16 +40,17 @@
   (let loop ([n screen]
              [place 1]
              [result 0])
-    (receive (rest digit) (div-and-mod n 10)
-      (let ([new-result (+ result
-                           (* place (if (= digit x)
-                                        y
-                                        digit)))])
-        (if (zero? rest)
-            new-result
-            (loop rest
-                  (* place 10)
-                  new-result))))))
+    (let* ([digit (remainder n 10)]
+           [rest  (quotient  n 10)]
+           [new-result (+ result
+                          (* place (if (= digit x)
+                                       y
+                                       digit)))])
+      (if (zero? rest)
+          new-result
+          (loop rest
+                (* place 10)
+                new-result)))))
 
 (define (oct screen)
   (let loop ([n screen]
@@ -57,7 +58,8 @@
              [result 0])
     (if (zero? n)
         result
-        (receive (rest digit) (div-and-mod n 8)
+        (let ([digit (remainder n 8)]
+              [rest  (quotient  n 8)])
           (loop rest
                 (* place 10)
                 (+ result (* place digit)))))))
@@ -70,10 +72,10 @@
               (match (car ps)
                 [`(append  ,A)    (+ A (* 10 s))]
                 [`(mul     ,A)    (* s A)]
-                [`(div     ,A)    (div s A)]
+                [`(div     ,A)    (quotient s A)]
                 [`(replace ,A ,B) (replace s A B)]
                 ['(oct)           (oct s)]
-                ['(backspace)     (div s 10)])))))
+                ['(backspace)     (quotient s 10)])))))
 
 (define (solve input)
   (let* ([ops (parse-buttons input)]
@@ -86,22 +88,22 @@
          (run-presses screen (list b)))
        buttons))
 
-(define (set-screen-found! screen table buttons)
-  (unless (or (hash-ref table screen)
-              (> screen 9999))
-    (hash-set! table screen #t)
+(define (set-screen-found! screen vec buttons)
+  (unless (or (>= screen (vector-length vec))
+              (vector-ref vec screen))
+    (vector-set! vec screen screen)
     (let ([next-screens (enumerate-presses screen buttons)])
       (map (λ (next)
-             (set-screen-found! next table buttons))
+             (set-screen-found! next vec buttons))
            next-screens))))
 
 (define (sum-reachable-screens buttons)
-  (let ([possible-screens (make-hash-table)])
+  (let ([possible-screens (make-vector 10000 #f)])
     (set-screen-found! 0 possible-screens buttons)
-    (hash-fold (λ (k _ r)
-                 (+ r k))
-               0
-               possible-screens)))
+    (vector-fold (λ (_ state value)
+                   (+ state (if value value 0)))
+                 0
+                 possible-screens)))
 
 (define (part-1 input)
   (-> input
