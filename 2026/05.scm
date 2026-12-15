@@ -62,24 +62,46 @@
                 (* place 10)
                 (+ result (* place digit)))))))
 
-(define (run-presses presses)
+(define (run-presses screen presses)
   (let loop ([ps presses]
-             [screen 0])
-    (if (null? ps) screen
+             [s screen])
+    (if (null? ps) s
         (loop (cdr ps)
               (match (car ps)
-                [`(append  ,A)    (+ A (* 10 screen))]
-                [`(mul     ,A)    (* screen A)]
-                [`(div     ,A)    (div screen A)]
-                [`(replace ,A ,B) (replace screen A B)]
-                ['(oct)           (oct screen)]
-                ['(backspace)     (div screen 10)])))))
+                [`(append  ,A)    (+ A (* 10 s))]
+                [`(mul     ,A)    (* s A)]
+                [`(div     ,A)    (div s A)]
+                [`(replace ,A ,B) (replace s A B)]
+                ['(oct)           (oct s)]
+                ['(backspace)     (div s 10)])))))
 
 (define (solve input)
   (let* ([ops (parse-buttons input)]
          [presses (sequence-up-to-3 ops)])
     (apply + (delete-duplicates
-              (map run-presses presses)))))
+              (map (λ (ps) (run-presses 0 ps)) presses)))))
+
+(define (enumerate-presses screen buttons)
+  (map (λ (b)
+         (run-presses screen (list b)))
+       buttons))
+
+(define (set-screen-found! screen table buttons)
+  (unless (or (hash-ref table screen)
+              (> screen 9999))
+    (hash-set! table screen #t)
+    (let ([next-screens (enumerate-presses screen buttons)])
+      (map (λ (next)
+             (set-screen-found! next table buttons))
+           next-screens))))
+
+(define (sum-reachable-screens buttons)
+  (let ([possible-screens (make-hash-table)])
+    (set-screen-found! 0 possible-screens buttons)
+    (hash-fold (λ (k _ r)
+                 (+ r k))
+               0
+               possible-screens)))
 
 (define (part-1 input)
   (-> input
@@ -87,6 +109,9 @@
       solve))
 
 (define (part-2 input)
-  "Not implemented")
+  (-> input
+      string-trim-both
+      parse-buttons
+      sum-reachable-screens))
 
 (values part-1 part-2)
