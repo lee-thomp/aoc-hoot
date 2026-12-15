@@ -1,7 +1,9 @@
-(use-modules (ice-9 receive)
-             (srfi srfi-1)
-             (srfi srfi-9)
-             (aoc common))
+(define-module (year-2026 day-03)
+  #:use-module (ice-9 receive)
+  #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-9)
+  #:use-module (aoc common)
+  #:export (part-1 part-2))
 
 (define-record-type <map>
   (make-map data width)
@@ -74,4 +76,3 @@
 (define (part-2 input)
   "Not implemented")
 
-(values part-1 part-2)

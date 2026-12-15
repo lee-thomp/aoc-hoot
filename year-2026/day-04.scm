@@ -1,5 +1,7 @@
-(use-modules (srfi srfi-1)
-             (aoc common))
+(define-module (year-2026 day-04)
+  #:use-module (srfi srfi-1)
+  #:use-module (aoc common)
+  #:export (part-1 part-2))
 
 (define (add-to-bin! bins c index)
   (let* ([bin (vector-ref bins index)]
@@ -54,4 +56,3 @@
          [barcode (apply string-append lines)])
     (find-barcode-repeat barcode)))
 
-(values part-1 part-2)

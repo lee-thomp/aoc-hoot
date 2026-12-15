@@ -15,9 +15,10 @@ WORKDIR /app
 
 COPY Makefile index.html day.js style.css ./
 COPY aoc/ aoc/
-COPY 2026/ 2026/
+COPY year-2026/ year-2026/
+COPY tests/ tests/
 
-RUN make all
+RUN make all check
 
 EXPOSE 8080
 

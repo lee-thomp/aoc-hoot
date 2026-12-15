@@ -1,25 +1,28 @@
-DAYS = $(shell xsltproc --nonet 2026/day-list.xsl 2026/days.xml)
-WASM = $(addprefix assets/2026/,$(addsuffix .wasm,$(DAYS)))
-PAGES = $(addprefix assets/2026/,$(addsuffix .html,$(DAYS)))
+SOURCE_YEAR = year-2026
+OUTPUT_YEAR = assets/2026
+DAYS = $(shell xsltproc --nonet $(SOURCE_YEAR)/day-list.xsl $(SOURCE_YEAR)/days.xml)
+DAY_MODULES = $(wildcard $(SOURCE_YEAR)/day-*.scm)
+WASM = $(OUTPUT_YEAR)/solutions.wasm
+PAGES = $(addprefix $(OUTPUT_YEAR)/,$(addsuffix .html,$(DAYS)))
 
-.PHONY: all serve clean
+.PHONY: all check serve clean
 
-all: $(WASM) assets/index.html assets/day.js assets/style.css assets/2026/index.html $(PAGES)
+all: $(WASM) assets/index.html assets/day.js assets/style.css $(OUTPUT_YEAR)/index.html $(PAGES)
 
 assets/index.html assets/day.js assets/style.css: assets/%: %
 	@mkdir -p assets
 	cp $< $@
 
-assets/2026/index.html: 2026/index.xsl 2026/days.xml
-	@mkdir -p assets/2026
-	xsltproc --nonet -o $@ $< 2026/days.xml
+$(OUTPUT_YEAR)/index.html: $(SOURCE_YEAR)/index.xsl $(SOURCE_YEAR)/days.xml
+	@mkdir -p $(@D)
+	xsltproc --nonet -o $@ $< $(SOURCE_YEAR)/days.xml
 
-assets/2026/%.html: 2026/day.xsl 2026/days.xml
-	@mkdir -p assets/2026
-	xsltproc --nonet --stringparam day $* -o $@ $< 2026/days.xml
+$(OUTPUT_YEAR)/%.html: $(SOURCE_YEAR)/day.xsl $(SOURCE_YEAR)/days.xml
+	@mkdir -p $(@D)
+	xsltproc --nonet --stringparam day $* -o $@ $< $(SOURCE_YEAR)/days.xml
 
-assets/2026/%.wasm: 2026/%.scm aoc/common.scm
-	@mkdir -p assets/2026
+$(WASM): $(SOURCE_YEAR)/solutions.scm $(SOURCE_YEAR)/registry.scm $(DAY_MODULES) aoc/common.scm
+	@mkdir -p $(@D)
 	guild compile-wasm -L . --bundle=assets -o $@ $<
 
 serve: all

@@ -25,7 +25,7 @@
           <a href="../">Advent of Code</a> / <a href="./"><xsl:value-of select="../@number"/></a>
         </nav>
         <h1>Day <xsl:value-of select="number(@number)"/></h1>
-        <form id="solution-form" data-wasm="{@number}.wasm">
+        <form id="solution-form" data-day="{@number}" data-wasm="solutions.wasm">
           <label for="puzzle-input">Puzzle input</label><br/>
           <textarea id="puzzle-input" name="puzzle-input" rows="12" cols="80"
                     autocapitalize="off" autocomplete="off" autocorrect="off"

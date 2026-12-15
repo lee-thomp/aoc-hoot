@@ -1,6 +1,8 @@
-(use-modules (srfi srfi-1)
-             (ice-9 hash-table)
-             (aoc common))
+(define-module (year-2026 day-02)
+  #:use-module (srfi srfi-1)
+  #:use-module (ice-9 hash-table)
+  #:use-module (aoc common)
+  #:export (part-1 part-2))
 
 (define (hashq-inc! table key)
   (hashq-set! table key
@@ -54,4 +56,3 @@
       rearrange
       solve))
 
-(values part-1 part-2)

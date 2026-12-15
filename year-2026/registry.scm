@@ -1,0 +1,36 @@
+(define-module (year-2026 registry)
+  #:use-module ((year-2026 day-01) #:prefix day-01:)
+  #:use-module ((year-2026 day-02) #:prefix day-02:)
+  #:use-module ((year-2026 day-03) #:prefix day-03:)
+  #:use-module ((year-2026 day-04) #:prefix day-04:)
+  #:use-module ((year-2026 day-05) #:prefix day-05:)
+  #:use-module ((year-2026 day-06) #:prefix day-06:)
+  #:use-module ((year-2026 day-07) #:prefix day-07:)
+  #:use-module ((year-2026 day-08) #:prefix day-08:)
+  #:use-module ((year-2026 day-09) #:prefix day-09:)
+  #:use-module ((year-2026 day-10) #:prefix day-10:)
+  #:use-module ((year-2026 day-11) #:prefix day-11:)
+  #:use-module ((year-2026 day-12) #:prefix day-12:)
+  #:export (solve))
+
+(define day-solvers
+  (list (list "01" day-01:part-1 day-01:part-2)
+        (list "02" day-02:part-1 day-02:part-2)
+        (list "03" day-03:part-1 day-03:part-2)
+        (list "04" day-04:part-1 day-04:part-2)
+        (list "05" day-05:part-1 day-05:part-2)
+        (list "06" day-06:part-1 day-06:part-2)
+        (list "07" day-07:part-1 day-07:part-2)
+        (list "08" day-08:part-1 day-08:part-2)
+        (list "09" day-09:part-1 day-09:part-2)
+        (list "10" day-10:part-1 day-10:part-2)
+        (list "11" day-11:part-1 day-11:part-2)
+        (list "12" day-12:part-1 day-12:part-2)))
+
+(define (solve day part input)
+  (let ([entry (assoc day day-solvers)])
+    (unless entry
+      (error "Unknown day" day))
+    (cond [(= part 1) ((cadr entry) input)]
+          [(= part 2) ((caddr entry) input)]
+          [else (error "Unknown part" part)])))

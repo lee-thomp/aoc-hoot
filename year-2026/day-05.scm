@@ -1,8 +1,10 @@
-(use-modules (ice-9 match)
-             (ice-9 receive)
-             (srfi srfi-1)
-             (srfi srfi-43)
-             (aoc common))
+(define-module (year-2026 day-05)
+  #:use-module (ice-9 match)
+  #:use-module (ice-9 receive)
+  #:use-module (srfi srfi-1)
+  #:use-module (srfi srfi-43)
+  #:use-module (aoc common)
+  #:export (part-1 part-2))
 
 (define (ascii-int->integer c)
   (- (char->integer c)
@@ -116,4 +118,3 @@
       parse-buttons
       sum-reachable-screens))
 
-(values part-1 part-2)

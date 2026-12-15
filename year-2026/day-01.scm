@@ -1,5 +1,7 @@
-(use-modules (srfi srfi-1)
-             (ice-9 hash-table))
+(define-module (year-2026 day-01)
+  #:use-module (srfi srfi-1)
+  #:use-module (ice-9 hash-table)
+  #:export (part-1 part-2))
 
 (define (solve compare input)
   (let* ([ids (map string->number
@@ -30,4 +32,3 @@
 (define (part-2 input)
   (solve < input))
 
-(values part-1 part-2)

@@ -1,4 +1,5 @@
-(use-modules)
+(define-module (year-2026 day-07)
+  #:export (part-1 part-2))
 
 (define (part-1 input)
   "Not implemented")
@@ -6,4 +7,3 @@
 (define (part-2 input)
   "Not implemented")
 
-(values part-1 part-2)

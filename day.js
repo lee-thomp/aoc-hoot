@@ -28,9 +28,9 @@
       solvers ??= Scheme.load_main(wasmURL.href, {
         reflect_wasm_dir: ".."
       });
-      const [solvePart1, solvePart2] = await solvers;
-      part1.textContent = displayValue(solvePart1.call(input.value)[0]);
-      part2.textContent = displayValue(solvePart2.call(input.value)[0]);
+      const [solve] = await solvers;
+      part1.textContent = displayValue(solve.call(form.dataset.day, 1, input.value)[0]);
+      part2.textContent = displayValue(solve.call(form.dataset.day, 2, input.value)[0]);
       status.textContent = "";
     } catch (error) {
       status.textContent = `Could not calculate: ${error.message}`;
