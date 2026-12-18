@@ -17,7 +17,9 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt update
-          sudo apt install -y --no-install-recommends guile-3.0-dev guile-hoot make xsltproc
+          sudo apt install -y --no-install-recommends guile-3.0-dev guile-hoot \
+               make xsltproc fontconfig fonts-noto-color-emoji imagemagick \
+               python3 python3-fonttools
 
       - name: Build
         run: make all

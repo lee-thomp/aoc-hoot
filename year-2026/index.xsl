@@ -8,6 +8,8 @@
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <link rel="stylesheet" href="../style.css"/>
+        <link rel="icon" href="../favicon.ico" sizes="any"/>
+        <link rel="icon" href="../favicon.png" type="image/png"/>
         <title>Advent of Code <xsl:value-of select="@number"/></title>
       </head>
       <body>

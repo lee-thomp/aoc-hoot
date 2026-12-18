@@ -1,2 +1,2 @@
 (specifications->manifest
- '("guile" "guile-hoot" "libxslt" "make" "node"))
+ '("guile" "guile-hoot" "libxslt" "make" "python" "python-fonttools"))

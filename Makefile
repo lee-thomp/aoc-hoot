@@ -7,7 +7,7 @@ PAGES = $(addprefix $(OUTPUT_YEAR)/,$(addsuffix .html,$(DAYS)))
 
 .PHONY: all check serve clean
 
-all: $(WASM) assets/index.html assets/day.js assets/style.css $(OUTPUT_YEAR)/index.html $(PAGES)
+all: $(WASM) assets/index.html assets/day.js assets/style.css assets/favicon.ico $(OUTPUT_YEAR)/index.html $(PAGES)
 
 assets/index.html assets/day.js assets/style.css: assets/%: %
 	@mkdir -p assets
@@ -24,6 +24,16 @@ $(OUTPUT_YEAR)/%.html: $(SOURCE_YEAR)/day.xsl $(SOURCE_YEAR)/days.xml
 $(WASM): $(SOURCE_YEAR)/solutions.scm $(SOURCE_YEAR)/registry.scm $(DAY_MODULES) aoc/common.scm
 	@mkdir -p $(@D)
 	guild compile-wasm -L . --bundle=assets -o $@ $<
+
+assets/favicon.ico: assets/favicon.png
+	@mkdir -p assets
+	convert $< -background none -gravity center -extent 136x136 \
+		-define icon:auto-resize=48,32,16 $@
+	@test -s $@
+
+assets/favicon.png: emojicon.py
+	@mkdir -p assets
+	python3 $< $$(fc-match -f '%{file}' 'Noto Color Emoji') '🎄' $@
 
 serve: all
 	cd assets && hoot server
